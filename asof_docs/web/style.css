@@ -1,0 +1,33 @@
+:root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; --line: #d1d7d7; --muted: #4f5959; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: #202626; background: white; }
+main { width: min(1060px, calc(100% - 32px)); margin: 1.35rem auto 2rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.65rem; }
+h2 { font-size: 1.05rem; overflow-wrap: anywhere; }
+header { padding-bottom: .85rem; border-bottom: 1px solid var(--line); }
+header p, .metadata { color: var(--muted); font-size: .9rem; }
+form { margin: .8rem 0; }
+input, select, button { font: inherit; }
+input:not([type=checkbox]), select { width: 100%; min-width: 0; padding: .25rem .4rem; border: 1px solid var(--line); border-radius: 2px; color: inherit; background: white; }
+input[type=checkbox] { margin-left: 0; }
+button { padding: .22rem .5rem; }
+button:enabled { cursor: pointer; }
+[hidden] { display: none !important; }
+.fields, .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .65rem; }
+.results > section:only-child { grid-column: 1 / -1; max-width: 72ch; }
+fieldset { margin: 0; min-width: 0; border: 1px solid var(--line); padding: .45rem .65rem .65rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.actions, .source-links { display: flex; gap: .5rem .85rem; align-items: center; flex-wrap: wrap; margin-top: .55rem; }
+.actions select { width: auto; }
+#status { min-height: 1.4em; color: var(--muted); }
+article { margin-top: .65rem; padding: .65rem 0; border-top: 1px solid var(--line); }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .5rem; margin: .45rem 0 0; background: #f2f4f4; font: .88rem/1.5 ui-monospace, monospace; }
+.source-links button, .source-links a { font-size: .85rem; }
+dialog { width: min(860px, calc(100% - 32px)); max-height: 80vh; border: 1px solid var(--line); }
+dialog::backdrop { background: #0005; }
+dialog ol { padding: 0 0 0 2.9rem; font: .88rem/1.55 ui-monospace, monospace; }
+dialog li { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.55em; }
+dialog li.highlight { background: #ffecaf; }
+@media (max-width: 680px) {
+  .fields, .results { grid-template-columns: minmax(0, 1fr); }
+}
