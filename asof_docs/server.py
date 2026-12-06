@@ -1,5 +1,5 @@
 import json
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -57,6 +57,6 @@ def serve(search, port=8796, demo=False):
         def log_request(self, code='-', size='-'):
             pass  # The local console need not record queries in URL strings.
 
-    with HTTPServer(('127.0.0.1', port), Handler) as server:
+    with ThreadingHTTPServer(('127.0.0.1', port), Handler) as server:
         print(f'As-of Docs at http://127.0.0.1:{server.server_port}/', flush=True)
         server.serve_forever()

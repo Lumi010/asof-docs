@@ -1,5 +1,6 @@
 from dataclasses import asdict
 from functools import lru_cache
+from threading import Lock
 
 from .repository import RepoError
 from .retrieval import KeywordIndex, LocalEmbeddings, fuse, passages
@@ -11,6 +12,7 @@ class EvidenceSearch:
         self.methods = methods
         self.cache_dir = cache_dir
         self.semantic = None
+        self.semantic_lock = Lock()
 
     @lru_cache(maxsize=8)
     def index(self, sha):
@@ -29,9 +31,10 @@ class EvidenceSearch:
         keyword = index.rank(query)
         ranking = keyword
         if method != 'keyword' and index.chunks:
-            if self.semantic is None:
-                self.semantic = LocalEmbeddings(self.cache_dir)
-            semantic = self.semantic.rank(index.chunks, query)
+            with self.semantic_lock:
+                if self.semantic is None:
+                    self.semantic = LocalEmbeddings(self.cache_dir)
+                semantic = self.semantic.rank(index.chunks, query)
             ranking = semantic if method == 'semantic' else fuse([keyword[:50], semantic[:50]])
         results = []
         for i in ranking[:limit]:
