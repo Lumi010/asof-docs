@@ -9,15 +9,26 @@
 </head>
 <body>
   <main>
-    <header><h1>As-of Docs</h1><p id="context">Search documentation at a Git revision.</p></header>
+    <header><h1>As-of Docs</h1><p>Find what your docs said before they changed.</p><p id="context" hidden></p></header>
+    <div class="examples" id="examples" hidden>
+      <span>Try an example</span>
+      <button id="download-example" type="button">Download links</button>
+      <button id="outage-example" type="button">Outage contacts</button>
+    </div>
     <form id="search">
-      <label for="question">Question</label>
-      <input id="question" name="q" maxlength="1000" required placeholder="How long do download links last?">
-      <div class="fields">
-        <fieldset><legend>Revision</legend><label>Git ref <input id="ref" value="HEAD" maxlength="200"></label><label>As of (UTC) <input id="date" type="date"></label></fieldset>
-        <fieldset id="comparison" hidden><legend>Compare with</legend><label>Git ref <input id="other-ref" value="HEAD" maxlength="200"></label><label>As of (UTC) <input id="other-date" type="date"></label></fieldset>
+      <label for="question">Ask a question about the docs</label>
+      <div class="question-row">
+        <input id="question" name="q" maxlength="1000" required placeholder="How long do download links last?">
+        <button id="submit" type="submit">Search</button>
       </div>
-      <div class="actions"><label><input id="compare" type="checkbox"> Compare two revisions</label><label>Search <select id="method"><option value="keyword">Keyword</option></select></label><button id="submit" type="submit">Find passages</button></div>
+      <details class="search-options">
+        <summary>Change version or search options</summary>
+        <div class="fields">
+          <fieldset><legend>Version to search</legend><label>Version or tag <input id="ref" value="HEAD" maxlength="200"></label><label>As of date (UTC) <input id="date" type="date"></label></fieldset>
+          <fieldset id="comparison" hidden><legend>Compare with</legend><label>Other version or tag <input id="other-ref" value="HEAD" maxlength="200"></label><label>Other date (UTC) <input id="other-date" type="date"></label></fieldset>
+        </div>
+        <div class="actions"><label><input id="compare" type="checkbox"> Compare two versions</label><label>Search method <select id="method"><option value="keyword">Keyword</option></select></label></div>
+      </details>
     </form>
     <p id="status" role="status"></p>
     <div id="results" class="results"></div>

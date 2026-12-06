@@ -2,9 +2,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; color: #202626; background: white; }
 main { width: min(1060px, calc(100% - 32px)); margin: 1.35rem auto 2rem; }
-h1, h2, p { margin: 0; }
+h1, h2, h3, p { margin: 0; }
 h1 { font-size: 1.65rem; }
 h2 { font-size: 1.05rem; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; overflow-wrap: anywhere; }
 header { padding-bottom: .85rem; border-bottom: 1px solid var(--line); }
 header p, .metadata { color: var(--muted); font-size: .9rem; }
 form { margin: .8rem 0; }
@@ -18,10 +19,17 @@ button:enabled { cursor: pointer; }
 .results > section:only-child { grid-column: 1 / -1; max-width: 72ch; }
 fieldset { margin: 0; min-width: 0; border: 1px solid var(--line); padding: .45rem .65rem .65rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 .actions, .source-links { display: flex; gap: .5rem .85rem; align-items: center; flex-wrap: wrap; margin-top: .55rem; }
+.examples { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .7rem; margin-top: .65rem; }
+.examples span { color: var(--muted); font-size: .9rem; }
+.question-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .4rem; margin-top: .3rem; }
+.search-options, .more, section > details { margin-top: .5rem; }
+summary { cursor: pointer; }
+section > details p { overflow-wrap: anywhere; }
 .actions select { width: auto; }
 #status { min-height: 1.4em; color: var(--muted); }
+#status:empty { display: none; }
 article { margin-top: .65rem; padding: .65rem 0; border-top: 1px solid var(--line); }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .5rem; margin: .45rem 0 0; background: #f2f4f4; font: .88rem/1.5 ui-monospace, monospace; }
+blockquote { white-space: pre-wrap; overflow-wrap: anywhere; padding: .5rem .65rem; margin: .4rem 0 0; background: #f2f4f4; border-left: 2px solid var(--line); }
 .source-links button, .source-links a { font-size: .85rem; }
 dialog { width: min(860px, calc(100% - 32px)); max-height: 80vh; border: 1px solid var(--line); }
 dialog::backdrop { background: #0005; }

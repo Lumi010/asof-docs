@@ -1,6 +1,8 @@
 # As-of Docs
 
-Find what a project’s documentation said at a release or on a particular day. Give As-of Docs a local Git repository, ask a question, and open the matched lines in the commit that supplied them. Compare two versions to check when a retry rule, deadline, or runbook changed.
+Someone reports that their download link expired after 12 hours. You remember the instructions saying 48 hours. As-of Docs lets you look up both versions of the instructions and see when the rule changed.
+
+Point the tool at a local Git repository and search its documentation. You can open the lines behind each result or compare two saved versions side by side.
 
 ![The same question about a download link shown against two Git releases](docs/demo.png)
 
@@ -12,7 +14,7 @@ Requires Python 3.10+ and Git. The keyword search uses the Python standard libra
 python -m asof_docs serve --demo
 ```
 
-Open [127.0.0.1:8796](http://127.0.0.1:8796/). The demo starts with a fictional service whose download links expired after 48 hours in `v1` and 12 hours in `v3`. Click **Open source** to see the matching lines in either revision.
+Open [127.0.0.1:8796](http://127.0.0.1:8796/). The first example compares a fictional service’s old and new download rules. Click **Open source** to read the original lines, or try **Outage contacts** to see another change. Open **Change version or search options** to set a date or switch how the passages are ranked.
 
 To search an existing repository, point to its local checkout. Use `--prefix` if you want to focus on one directory.
 
