@@ -1,0 +1,14 @@
+[
+  {"id":"download-history","question":"How long do customer download links last?","scopes":[{"as_of":"2025-02-01","path":"docs/exports.md","text":"48 hours"},{"ref":"v3","path":"docs/exports.md","text":"12 hours"}]},
+  {"id":"download-mid","question":"When does the buyer's temporary file URL stop working?","scopes":[{"as_of":"2025-06-10","path":"docs/exports.md","text":"24 hours"}]},
+  {"id":"archive-history","question":"For how many days does the archive keep bulk exports?","scopes":[{"ref":"v1","path":"docs/exports.md","text":"30 days"},{"as_of":"2025-04-15","path":"docs/exports.md","text":"60 days"},{"ref":"v3","path":"docs/exports.md","text":"90 days"}]},
+  {"id":"archive-paraphrase","question":"When are batches of generated files deleted from cold storage?","scopes":[{"ref":"v2","path":"docs/exports.md","text":"60 days"}]},
+  {"id":"retry-before","question":"How many retries does the webhook relay make?","scopes":[{"as_of":"2025-03-30","path":"docs/delivery.md","text":"three times"},{"ref":"v3","path":"docs/delivery.md","text":"twice"}]},
+  {"id":"retry-middle","question":"What happens if the customer endpoint rejects the notification?","scopes":[{"as_of":"2025-05-14","path":"docs/delivery.md","text":"four times"}]},
+  {"id":"owner-changes","question":"Who should we page for fulfillment outages?","scopes":[{"ref":"v1","path":"docs/support.md","text":"Warehouse Ops"},{"ref":"v2","path":"docs/support.md","text":"Platform Reliability"},{"ref":"v3","path":"docs/support.md","text":"Customer Operations"}]},
+  {"id":"backup-early","question":"When are recovery snapshots created?","scopes":[{"as_of":"2025-03-21","path":"docs/data.md","text":"02:00 UTC"}]},
+  {"id":"backup-current","question":"At what time does the backup job run?","scopes":[{"ref":"v3","path":"docs/data.md","text":"04:15 UTC"}]},
+  {"id":"logs-middle","question":"How long do webhook attempt logs remain queryable?","scopes":[{"as_of":"2025-06-22","path":"docs/data.md","text":"21 days"}]},
+  {"id":"security-change","question":"What is the fallback when I lose account access?","scopes":[{"ref":"v1","path":"docs/security.md","text":"recovery code"},{"ref":"v3","path":"docs/security.md","text":"backup security key"}]},
+  {"id":"reset-stable","question":"What is the password reset window?","scopes":[{"ref":"v1","path":"docs/security.md","text":"15 minutes"},{"ref":"v3","path":"docs/security.md","text":"15 minutes"}]}
+]

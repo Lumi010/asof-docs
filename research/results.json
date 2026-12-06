@@ -1,0 +1,112 @@
+{
+  "head-only keyword": {
+    "evidence_hit_at_3": "7/20",
+    "all_scopes_hit_at_3": "1/12",
+    "future_snapshot_uses": 13,
+    "seconds": 2.979,
+    "misses": [
+      {
+        "question": "download-history",
+        "expected": "48 hours",
+        "wrong_revision": true
+      },
+      {
+        "question": "download-mid",
+        "expected": "24 hours",
+        "wrong_revision": true
+      },
+      {
+        "question": "archive-history",
+        "expected": "30 days",
+        "wrong_revision": true
+      },
+      {
+        "question": "archive-history",
+        "expected": "60 days",
+        "wrong_revision": true
+      },
+      {
+        "question": "archive-paraphrase",
+        "expected": "60 days",
+        "wrong_revision": true
+      },
+      {
+        "question": "retry-before",
+        "expected": "three times",
+        "wrong_revision": true
+      },
+      {
+        "question": "retry-middle",
+        "expected": "four times",
+        "wrong_revision": true
+      },
+      {
+        "question": "owner-changes",
+        "expected": "Warehouse Ops",
+        "wrong_revision": true
+      },
+      {
+        "question": "owner-changes",
+        "expected": "Platform Reliability",
+        "wrong_revision": true
+      },
+      {
+        "question": "backup-early",
+        "expected": "02:00 UTC",
+        "wrong_revision": true
+      },
+      {
+        "question": "logs-middle",
+        "expected": "21 days",
+        "wrong_revision": true
+      },
+      {
+        "question": "security-change",
+        "expected": "recovery code",
+        "wrong_revision": true
+      },
+      {
+        "question": "reset-stable",
+        "expected": "15 minutes",
+        "wrong_revision": true
+      }
+    ]
+  },
+  "as-of keyword": {
+    "evidence_hit_at_3": "17/20",
+    "all_scopes_hit_at_3": "9/12",
+    "future_snapshot_uses": 0,
+    "seconds": 3.021,
+    "misses": [
+      {
+        "question": "download-mid",
+        "expected": "24 hours",
+        "wrong_revision": false
+      },
+      {
+        "question": "archive-paraphrase",
+        "expected": "60 days",
+        "wrong_revision": false
+      },
+      {
+        "question": "retry-middle",
+        "expected": "four times",
+        "wrong_revision": false
+      }
+    ]
+  },
+  "as-of semantic": {
+    "evidence_hit_at_3": "20/20",
+    "all_scopes_hit_at_3": "12/12",
+    "future_snapshot_uses": 0,
+    "seconds": 6.504,
+    "misses": []
+  },
+  "as-of hybrid": {
+    "evidence_hit_at_3": "20/20",
+    "all_scopes_hit_at_3": "12/12",
+    "future_snapshot_uses": 0,
+    "seconds": 2.961,
+    "misses": []
+  }
+}
